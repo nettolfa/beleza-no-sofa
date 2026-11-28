@@ -106,7 +106,8 @@ Regras do plano:
 - [Perfil no Google](https://share.google/FNXSr7RnwOHSWry5n)
 `);
 
-// CSS final, JS e imagens
+// Página de privacidade, CSS final, JS e imagens
+fs.copyFileSync(path.join(root, "privacidade.html"), path.join(out, "privacidade.html"));
 fs.copyFileSync(path.join(root, "css", "output.css"), path.join(out, "css", "output.css"));
 fs.cpSync(path.join(root, "js"), path.join(out, "js"), { recursive: true });
 fs.cpSync(path.join(root, "img"), path.join(out, "img"), { recursive: true });

@@ -12,9 +12,11 @@ que gera sitemap, robots.txt e llms.txt com o domínio.
 
 ```
 index.html            página (todo o conteúdo e os textos)
+privacidade.html      política de privacidade (LGPD, cookies da Meta)
 css/input.css         estilos próprios + diretivas do Tailwind (edite este)
 css/output.css        CSS final gerado pelo Tailwind (não edite à mão)
 js/main.js            galeria com ampliação, menu do celular, brilhos e botão flutuante
+js/cookies.js         aviso de cookies e Meta Pixel (só carrega depois do "Aceitar")
 img/                  imagens otimizadas usadas no site (WebP + JPEG de reserva)
 img/trabalhos/        fotos ampliadas da galeria (WebP)
 img/trabalhos/thumb/  miniaturas da galeria (400px, WebP + JPEG)
@@ -34,6 +36,12 @@ tailwind.config.js    cores e fontes do tema
 
 Perguntas frequentes: ao incluir ou mudar uma pergunta, faça o mesmo no bloco `FAQPage`
 do `<script type="application/ld+json">` no `<head>`.
+
+## Meta Pixel e cookies
+
+O ID do Pixel fica no atributo `data-pixel` do aviso de cookies (`#cookies`), no `index.html` e no
+`privacidade.html`. Ao trocar o ID, troque nos dois. Sem ID, o aviso não aparece e nada vai para a Meta.
+O Pixel registra `PageView` e, a cada clique num link do WhatsApp, o evento `Contact`.
 
 ## Como publicar
 

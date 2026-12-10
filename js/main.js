@@ -62,11 +62,22 @@
   new IntersectionObserver(([e]) => fab.classList.toggle("hide", e.isIntersecting), { threshold: 0.2 }).observe(end);
 })();
 
+// Menu fixo: depois de rolar um pouco, ganha fundo e sombra (e a logo pequena, na home)
+(() => {
+  const topo = document.querySelector(".topo");
+  if (!topo) return;
+  const marcar = () => topo.classList.toggle("rolou", window.scrollY > 10);
+  marcar();
+  window.addEventListener("scroll", marcar, { passive: true });
+})();
+
 // Cursor de tesoura: a cada clique fora de botões e links, a tesoura fecha e abre ("corte")
 (() => {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   // Carrega a tesoura fechada antes, para o primeiro corte não piscar
-  for (const s of ["", "@2x", "@3x"]) new Image().src = `img/cursor-tesoura-fechada${s}.png`;
+  // Caminho a partir deste script, para funcionar também nas páginas de serviço (subpastas)
+  const base = document.querySelector('script[src*="main.js"]').src;
+  for (const s of ["", "@2x", "@3x"]) new Image().src = new URL(`../img/cursor-tesoura-fechada${s}.png`, base).href;
   const root = document.documentElement;
   let t;
   document.addEventListener("mousedown", e => {

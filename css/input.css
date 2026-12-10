@@ -5,6 +5,8 @@
 /* Base */
 @layer base {
   body{font-family:'Libre Franklin',sans-serif;color:#1D1B19;background:#F7F6F4}
+  /* Links internos (#servicos etc.) param abaixo do menu fixo */
+  html{scroll-padding-top:96px}
 }
 
 /* Componentes da página. Ficam na camada "components" para que as classes
@@ -95,6 +97,11 @@
   .svc-cta{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-top:14px;padding:0 16px;border:1px solid rgba(29,27,25,.3);border-radius:999px;font-size:15px;font-weight:500;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
   .svc-cta:hover{background:#1D1B19;color:#F7F6F4;border-color:#1D1B19;transform:translateY(-2px)}
   .svc-cta:active{transform:scale(.98)}
+  /* Link "Ver detalhes" ao lado do "Agendar": leva à página do serviço */
+  .svc-mais{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:14px 0 0 16px;font-size:15px;font-weight:500;color:#7E5F1C;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(126,95,28,.4);transition:text-decoration-color .2s ease}
+  .svc-mais svg{transition:transform .2s ease}
+  .svc-mais:hover{text-decoration-color:#7E5F1C}
+  .svc-mais:hover svg{transform:translateX(3px)}
   /* Perguntas frequentes */
   .faq{border-top:1px solid rgba(29,27,25,.15)}
   .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 4px;font-family:Cormorant,serif;font-weight:600;font-size:26px;line-height:1.15}
@@ -129,6 +136,56 @@
   .cookies-acoes{display:flex;gap:10px;flex:0 0 auto}
   .cookies-acoes .btn{min-height:44px;padding:0 1.25rem}
   .cookies-aberto .wa-float{opacity:0;pointer-events:none}
+  /* Menu fixo no topo: transparente sobre o topo da página; ao rolar ganha o fundo areia e sombra.
+     O header tem pt-20 (altura do menu) para o conteúdo não ficar por baixo. */
+  .topo{position:fixed;top:0;left:0;right:0;z-index:40;transition:background-color .25s ease,box-shadow .25s ease,backdrop-filter .25s ease}
+  .topo.rolou{background:rgba(193,188,185,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(29,27,25,.12)}
+  .topo-logo{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+  .topo.rolou .topo-logo{opacity:1;visibility:visible}
+  .faixa-previa{height:36px;display:flex;align-items:center;justify-content:center}
+  header.com-previa{padding-top:116px}
+  /* Caixa de serviços no menu do topo: abre ao passar o mouse em "Serviços" (ou ao focar pelo teclado) */
+  .nav-drop{position:relative}
+  .nav-drop>.navlink{display:inline-flex;align-items:center;gap:6px}
+  .nav-drop>.navlink svg{transition:transform .2s ease}
+  .nav-drop:hover>.navlink svg,.nav-drop:focus-within>.navlink svg{transform:rotate(180deg)}
+  .nav-drop-box{position:absolute;top:100%;left:50%;z-index:30;padding-top:8px;opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  .nav-drop:hover .nav-drop-box,.nav-drop:focus-within .nav-drop-box{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  /* Cores do site: fundo preto do botão "Agendar", texto claro e detalhes dourados */
+  .nav-drop-panel{min-width:260px;padding:8px;background:#1D1B19;border:1px solid rgba(201,162,75,.45);border-radius:14px;box-shadow:0 18px 40px rgba(29,27,25,.32)}
+  .nav-drop-panel a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:8px;font-size:16px;font-weight:500;color:#F7F6F4;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+  .nav-drop-panel a::before{content:"✦";font-size:11px;color:#C9A24B}
+  .nav-drop-panel a:hover{background:rgba(201,162,75,.16);color:#C9A24B}
+  .nav-drop-panel a[aria-current="page"]{color:#C9A24B}
+  .nav-drop-panel a.todos{margin-top:4px;padding-top:13px;border-top:1px solid rgba(201,162,75,.3);border-radius:0 0 8px 8px;color:#C9A24B}
+  .nav-drop-panel a.todos::before{content:none}
+  /* Páginas de serviço (geradas por scripts/paginas-servico.mjs) */
+  .faixa-previa{background:#7E5F1C;color:#F7F6F4;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+  .trilha{display:flex;gap:10px;font-size:14px;color:#55504B}
+  .trilha a{text-decoration:underline;text-underline-offset:3px}
+  .trilha a:hover{color:#1D1B19}
+  .foto-topo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:4px;box-shadow:0 18px 40px rgba(29,27,25,.18)}
+  .lista{display:grid;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(29,27,25,.15);font-size:18px;line-height:1.5;color:#55504B}
+  .lista li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+  .lista li::before{content:"✦";color:#7E5F1C;font-size:12px;line-height:27px}
+  .caixa{padding:32px 28px;border:1px solid rgba(29,27,25,.12);border-radius:4px;background:#F7F6F4;font-size:18px;line-height:1.55;color:#55504B}
+  @media (max-width:640px){.caixa .btn{width:100%}}
+  .caixa-titulo{font-family:Cormorant,serif;font-weight:600;font-size:28px;line-height:1.15;color:#1D1B19;margin-bottom:12px}
+  .dica{display:flex;gap:12px;align-items:baseline;margin-top:28px;font-size:18px;font-weight:500}
+  .dica .star{color:#7E5F1C;font-size:13px}
+  .foto-vazia{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:16px;border:1px dashed rgba(29,27,25,.35);border-radius:2px;background:#DCD9D5;font-size:14px;color:#55504B}
+  .faq summary h3{font:inherit;margin:0}
+  .outro{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 4px;border-top:1px solid rgba(29,27,25,.15);font-family:Cormorant,serif;font-weight:600;font-size:26px;line-height:1.15;transition:background-color .2s ease}
+  .outro svg{flex:none;color:#7E5F1C;transition:transform .2s ease}
+  .outro:hover{background:#E9E7E4}
+  .outro:hover svg{transform:translateX(4px)}
+  /* Menu do celular: serviços com página própria, em lista menor abaixo de "Serviços" */
+  .menu-sub{display:grid;padding:6px 0 12px 18px;border-bottom:1px solid rgba(29,27,25,.15)}
+  .menu-sub a{display:flex;align-items:center;gap:10px;min-height:44px;font-size:18px;font-weight:500}
+  .menu-sub a::before{content:"✦";font-size:11px;color:#7E5F1C}
+  .menu-sub a[aria-current="page"]{color:#7E5F1C}
+  .mobile-menu nav a.item:has(+ .menu-sub){border-bottom:0}
+  .mobile-menu{overflow-y:auto}
   /* Página de privacidade (privacidade.html) */
   .politica{font-size:17px;line-height:1.65}
   .politica>*+*{margin-top:1rem}

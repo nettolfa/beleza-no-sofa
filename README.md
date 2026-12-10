@@ -24,6 +24,8 @@ img/og-image.jpg      prévia que aparece ao compartilhar o link (1200x630)
 assets/               arquivos originais (não são carregados pelo site)
 robots.txt            instruções para o Google (versão local, sem domínio)
 scripts/publicar.mjs  monta a pasta publicar/ com o domínio
+scripts/paginas-servico.mjs  gera as páginas de serviço (*-duque-de-caxias/index.html)
+img/og/               imagens de compartilhamento das páginas de serviço (1200x630)
 tailwind.config.js    cores e fontes do tema
 ```
 
@@ -36,6 +38,13 @@ tailwind.config.js    cores e fontes do tema
 
 Perguntas frequentes: ao incluir ou mudar uma pergunta, faça o mesmo no bloco `FAQPage`
 do `<script type="application/ld+json">` no `<head>`.
+
+## Páginas de serviço
+
+Os textos ficam em `scripts/paginas-servico.mjs`. Depois de mudar, rode `node scripts/paginas-servico.mjs`
+e `npm run build`. Com `PREVIA = true` as páginas saem com a faixa de prévia e `noindex`, e o
+`npm run publicar` se recusa a montar a pasta (a home já aponta para elas). Para publicar,
+troque para `PREVIA = false` e gere de novo.
 
 ## Meta Pixel e cookies
 

@@ -14,6 +14,10 @@ if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(arg)) {
 const site = `https://${arg.toLowerCase()}/`;
 const out = path.join(root, "publicar");
 
+// Contador de visitas (Cloudflare Web Analytics, sem cookies). O token é público e fica no painel
+// do Cloudflare. O script entra só na cópia em publicar/, para não contar os testes locais.
+const CONTADOR_TOKEN = "603fd72bda3641d39fb8d44716f195d0";
+
 // Páginas de serviço (geradas por scripts/paginas-servico.mjs), uma pasta por serviço.
 // A home e o menu já apontam para elas: enquanto alguma estiver em prévia, nada é publicado,
 // para não subir a faixa de "Prévia" nem deixar links quebrados.
@@ -147,6 +151,16 @@ fs.copyFileSync(path.join(root, "css", "output.css"), path.join(out, "css", "out
 fs.cpSync(path.join(root, "js"), path.join(out, "js"), { recursive: true });
 fs.cpSync(path.join(root, "img"), path.join(out, "img"), { recursive: true });
 for (const d of servicos) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true });
+
+if (CONTADOR_TOKEN) {
+  const contador = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CONTADOR_TOKEN}"}'></script>\n</body>`;
+  for (const p of ["index.html", "privacidade.html", ...servicos.map(d => `${d}/index.html`)]) {
+    const arquivo = path.join(out, p);
+    const pagina = fs.readFileSync(arquivo, "utf8");
+    if (!pagina.includes("</body>")) throw new Error("Sem </body> em " + p);
+    fs.writeFileSync(arquivo, pagina.replace("</body>", contador));
+  }
+} else console.warn("Aviso: CONTADOR_TOKEN vazio, páginas sem contador de visitas.");
 
 const count = dir => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0);
 console.log(`Pasta publicar/ pronta para ${site} (${count(out)} arquivos).`);

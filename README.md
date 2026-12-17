@@ -52,6 +52,11 @@ O ID do Pixel fica no atributo `data-pixel` do aviso de cookies (`#cookies`), no
 `privacidade.html`. Ao trocar o ID, troque nos dois. Sem ID, o aviso não aparece e nada vai para a Meta.
 O Pixel registra `PageView` e, a cada clique num link do WhatsApp, o evento `Contact`.
 
+## Contador de visitas
+
+Cloudflare Web Analytics, sem cookies, na conta Cloudflare da Beleza no Sofá (menu "Web Analytics").
+O token fica em `CONTADOR_TOKEN`, no `scripts/publicar.mjs`, que põe o script só nas páginas de `publicar/`.
+
 ## Como publicar
 
 1. Gere a pasta de publicação com o domínio:
